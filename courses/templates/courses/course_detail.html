@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<h2>{{ object.title }}</h2>
+<img src="{{ object.image.url }}" class="img-fluid mb-3">
+<p>{{ object.description }}</p>
+<p><strong>Price: ${{ object.price }}</strong></p>
+
+{% if user.is_authenticated %}
+    {% if enrolled %}
+        <h4>Lessons</h4>
+        <ul>
+            {% for lesson in object.lesson_set.all %}
+                <li><a href="{% url 'lessons:lesson_detail' lesson.pk %}">{{ lesson.title }}</a></li>
+            {% empty %}
+                <p>No lessons available yet.</p>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <a href="{% url 'courses:enroll' object.pk %}" class="btn btn-success">Enroll Now</a>
+    {% endif %}
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> to enroll.</p>
+{% endif %}
+{% endblock %}
